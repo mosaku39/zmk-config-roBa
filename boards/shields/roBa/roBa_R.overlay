@@ -21,7 +21,7 @@
         #input-processor-cells = <2>;
 
         // AML発動に必要な累積移動量（X/Yカウントの絶対値合計）
-        threshold = <15>;
+        threshold = <150>;
 
         // キー入力から300ms間はAMLを発動しない（打鍵中の誤発動防止）
         require-prior-idle-ms = <300>;
