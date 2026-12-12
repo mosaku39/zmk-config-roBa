@@ -126,3 +126,33 @@
         reg = <0>;
     };
 };
+
+/ {
+    nemu_link_split {
+        compatible = "sekigon,nemu-link-radio";
+    };
+
+    /* Long-press chord to switch each half back to BLE when the dongle is absent.
+       source-0 (left): LANG2 + LANG1 thumb keys (positions 37, 38)
+       source-1 (right): ENTER + BACKSPACE thumb keys (positions 40, 41) */
+    nemu_link {
+        compatible = "sekigon,nemu-link";
+        source-0-switch-positions = <37 38>;
+        source-1-switch-positions = <40 41>;
+    };
+};
+
+/* XIAO BLE (nRF52840, UF2 SD v7 layout): reserve last 4 KiB of the code
+   partition for nemu-link key storage (per nemu-link README). */
+&code_partition {
+    reg = <0x00027000 0x000c4000>;
+};
+
+&flash0 {
+    partitions {
+        nemu_link_key_partition: partition@eb000 {
+            label = "nemu_link_key";
+            reg = <0x000eb000 0x00001000>;
+        };
+    };
+};
