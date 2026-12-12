@@ -16,10 +16,31 @@
 };
 
 / {
+    zip_temp_layer_threshold: zip_temp_layer_threshold {
+        compatible = "zmk,input-processor-temp-layer-threshold";
+        #input-processor-cells = <2>;
+
+        // AML発動に必要な累積移動量（X/Yカウントの絶対値合計）
+        threshold = <150>;
+
+        // キー入力から300ms間はAMLを発動しない（打鍵中の誤発動防止）
+        require-prior-idle-ms = <300>;
+
+        // MOUSEレイヤーのMB1/MB2/MB3のキー位置。押してもAMLが解除されない
+        excluded-positions = <18 19 20>;
+
+        // 蓄積された移動量をリセットするまでの無動作時間
+        reset-timeout-ms = <200>;
+    };
+
     trackball_listener {
         status = "okay";
         compatible = "zmk,input-listener";
         device = <&trackball>;
+
+        // <レイヤー番号 解除タイムアウトms>。700は従来のAUTOMOUSE_TIMEOUTと同じ値
+        input-processors = <&zip_temp_layer_threshold 4 700>;
+
         click-assist {
             layers = <8>;
             input-processors = <&zip_xy_scaler 0 1>;
