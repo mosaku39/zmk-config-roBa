@@ -1,14 +1,16 @@
 manifest:
   remotes:
-    - name: zmkfirmware
-      url-base: https://github.com/zmkfirmware
     - name: kumamuk-git
       url-base: https://github.com/kumamuk-git
   projects:
     - name: zmk
-      remote: zmkfirmware
-      revision: v0.3-branch
+      url: https://github.com/sekigon-gonnoc/zmk
+      revision: v0.4+nemu-link
       import: app/west.yml
+    - name: zmk-feature-nemu-link
+      url: https://github.com/sekigon-gonnoc/zmk-feature-nemu-link
+      revision: zmk-v0.4
+      import: config/west.yml
     - name: zmk-pmw3610-driver
       remote: kumamuk-git
       revision: main
